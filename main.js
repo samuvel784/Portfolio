@@ -344,7 +344,7 @@ function initTypewriter() {
     'I build real, working products with the power of modern AI tools.',
     'From typing platforms to digital greeting cards, I turn ideas into live websites.',
     'Shipped 5+ production apps used by real people.',
-    'AI-First Developer crafting beautiful web experiences.'
+    'Agentic Software Engineer crafting beautiful web experiences.'
   ];
   
   const typewriter = document.getElementById('typewriter');
