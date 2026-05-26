@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta name="google-site-verification" content="google44eabcc0dcea7dc4.html">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Samuvel — AI-First Developer. Building real, working web products with modern AI tools. Explore live projects, skills, and get in touch.">
+<meta property="og:title" content="Samuvel — Creator & Builder">
+<meta property="og:description" content="AI-First Developer building real, working web products with modern AI tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://samuvel-portfolio.vercel.app">
+<meta name="twitter:card" content="summary_large_image">
 <title>Samuvel — Creator & Builder</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
@@ -56,7 +61,7 @@
     <div class="tog" id="tog" title="Toggle theme">
       <div class="tog-k" id="tok">☀️</div>
     </div>
-    <button class="ham" id="ham" aria-label="Open menu">
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false">
       <span class="h-l"></span>
       <span class="h-l"></span>
       <span class="h-l"></span>
@@ -66,13 +71,14 @@
 
 <!-- Mobile Drawer -->
 <div class="drawer" id="drw">
-  <a href="#about"    onclick="closeD()">About</a>
-  <a href="#skills"   onclick="closeD()">Skills</a>
-  <a href="#projects" onclick="closeD()">Projects</a>
-  <a href="#features" onclick="closeD()">Features</a>
-  <a href="#contact"  onclick="closeD()">Contact</a>
+  <a href="#about"    >About</a>
+  <a href="#skills"   >Skills</a>
+  <a href="#projects" >Projects</a>
+  <a href="#features" >Features</a>
+  <a href="#contact"  >Contact</a>
 </div>
 
+<main>
 <!-- ════════════════════════════ HERO ════════════════════════════ -->
 <section id="hero">
   <canvas id="bgc"></canvas>
@@ -130,7 +136,7 @@
           <div class="sl">Powered</div>
         </div>
         <div class="stat tilt-card">
-          <div class="sn counter" data-target="∞">∞</div>
+          <div class="sn">∞</div>
           <div class="sl">Ideas</div>
         </div>
       </div>
@@ -625,6 +631,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- ════════════════════════════ FOOTER ════════════════════════════ -->
 <footer>

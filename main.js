@@ -6,8 +6,15 @@
   const progress = document.getElementById('loaderProgress');
   let p = 0;
   
+  const dotsEl = document.querySelector('.dots');
+  let dotsCount = 0;
+  setInterval(() => {
+    dotsCount = (dotsCount + 1) % 4;
+    if (dotsEl) dotsEl.textContent = '.'.repeat(dotsCount);
+  }, 400);
+
   const interval = setInterval(() => {
-    p += Math.random() * 15;
+    p += 2 + Math.random() * 3;
     if (p >= 100) {
       p = 100;
       progress.style.width = '100%';
@@ -66,7 +73,6 @@
 
   let t = 0;
   function draw() {
-    requestAnimationFrame(draw);
     t += 0.03;
 
     ctx.fillStyle = isDark ? 'rgba(6,6,8,0.14)' : 'rgba(247,247,252,0.16)';
@@ -113,7 +119,13 @@
   }
 
   init();
-  draw();
+  let animId;
+  function loop() { draw(); animId = requestAnimationFrame(loop); }
+  animId = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(animId); }
+    else { animId = requestAnimationFrame(loop); }
+  });
 
   window.addEventListener('resize', init, { passive: true });
 
@@ -190,16 +202,26 @@ const drw = document.getElementById('drw');
 ham.addEventListener('click', () => {
   const open = drw.classList.toggle('open');
   ham.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', open);
+  ham.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 });
 function closeD() {
   drw.classList.remove('open');
   ham.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  ham.setAttribute('aria-label', 'Open menu');
 }
 document.addEventListener('click', e => {
   if (!ham.contains(e.target) && !drw.contains(e.target)) {
     drw.classList.remove('open');
     ham.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+    ham.setAttribute('aria-label', 'Open menu');
   }
+});
+
+document.querySelectorAll('.drawer a').forEach(a => {
+  a.addEventListener('click', closeD);
 });
 
 /* ─────────────────────────────────────────
@@ -218,7 +240,7 @@ window.addEventListener('scroll', () => {
   
   lastScroll = currentScroll;
   
-  nav.style.boxShadow = currentScroll > 16 ? '0 2px 28px rgba(0,0,0,.2)' : 'none';
+  nav.classList.toggle('shadow', currentScroll > 16);
 }, { passive: true });
 
 /* ─────────────────────────────────────────
@@ -321,12 +343,13 @@ function initTypewriter() {
   const phrases = [
     'I build real, working products with the power of modern AI tools.',
     'From typing platforms to digital greeting cards, I turn ideas into live websites.',
-    'Shipped 3+ production apps used by real people.',
+    'Shipped 5+ production apps used by real people.',
     'AI-First Developer crafting beautiful web experiences.'
   ];
   
   const typewriter = document.getElementById('typewriter');
   if (!typewriter) return;
+  typewriter.classList.add('cursor-blink');
   
   let phraseIndex = 0;
   let charIndex = 0;
@@ -379,12 +402,12 @@ function initParallax() {
     
     targetX = (clientX / innerWidth - 0.5) * 20;
     targetY = (clientY / innerHeight - 0.5) * 15;
-  });
+  }, { passive: true });
   
   hero.addEventListener('mouseleave', () => {
     targetX = 0;
     targetY = 0;
-  });
+  }, { passive: true });
   
   function animate() {
     requestAnimationFrame(animate);
@@ -487,18 +510,4 @@ function initBackToTop() {
   });
 }
 
-/* ─────────────────────────────────────────
-   SMOOTH SCROLL FOR ANCHOR LINKS
-───────────────────────────────────────── */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  });
-});
+
