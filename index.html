@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta name="google-site-verification" content="google44eabcc0dcea7dc4.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuvel — Creator & Builder</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Page Loader -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <img src="assets/logo.png" alt="Logo">
+    </div>
+    <div class="loader-bar">
+      <div class="loader-progress" id="loaderProgress"></div>
+    </div>
+    <div class="loader-text">Loading<span class="dots"></span></div>
+  </div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Custom Cursor -->
+<div id="cDot"></div>
+<div id="cRing"></div>
+
+<!-- Grain Texture Overlay -->
+<div class="grain"></div>
+
+<!-- ════════════════════════════ NAV ════════════════════════════ -->
+<nav id="nav">
+
+  <div class="n-logo">
+    <img src="assets/logo.png" class="logo-svg" alt="Samuvel logo">
+    Samuvel
+  </div>
+
+  <div class="n-r">
+    <ul class="n-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tog" id="tog" title="Toggle theme">
+      <div class="tog-k" id="tok">☀️</div>
+    </div>
+    <button class="ham" id="ham" aria-label="Open menu">
+      <span class="h-l"></span>
+      <span class="h-l"></span>
+      <span class="h-l"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="drawer" id="drw">
+  <a href="#about"    onclick="closeD()">About</a>
+  <a href="#skills"   onclick="closeD()">Skills</a>
+  <a href="#projects" onclick="closeD()">Projects</a>
+  <a href="#features" onclick="closeD()">Features</a>
+  <a href="#contact"  onclick="closeD()">Contact</a>
+</div>
+
+<!-- ════════════════════════════ HERO ════════════════════════════ -->
+<section id="hero">
+  <canvas id="bgc"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="hero-gradient"></div>
+
+  <div class="hc" id="heroContent">
+    <div class="badge">
+      <span class="bdot"></span>Open to collaborations &nbsp;·&nbsp; 2026
+    </div>
+    <h1 class="htitle">
+      <span class="gradient-text" id="heroName">Samu<span class="hl">vel</span></span>
+    </h1>
+    <p class="hsub">
+      <strong>Creator &amp; Builder</strong> — <span class="typewriter" id="typewriter"></span>
+    </p>
+    <div class="hbtns">
+      <a href="#projects" class="btn btn-p magnetic">View My Work →</a>
+      <a href="#contact"  class="btn btn-o magnetic">Let's Connect ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scr-track"><div class="scr-ball"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════ ABOUT ════════════════════════════ -->
+<section id="about" class="sec sec-alt">
+  <div class="ag">
+
+    <div class="avis rv">
+      <div class="abox tilt-card">
+        <img src="assets/samuvel.jpg" class="aphoto" alt="Samuvel">
+        <div class="ac ac-tl"></div>
+        <div class="ac ac-tr"></div>
+        <div class="ac ac-bl"></div>
+        <div class="ac ac-br"></div>
+        <div class="glow-orb"></div>
+      </div>
+      <div class="srow">
+        <div class="stat tilt-card">
+          <div class="sn"><span class="counter" data-target="5">5</span></div>
+          <div class="sl">Live Projects</div>
+        </div>
+        <div class="stat tilt-card">
+          <div class="sn">AI</div>
+          <div class="sl">Powered</div>
+        </div>
+        <div class="stat tilt-card">
+          <div class="sn counter" data-target="∞">∞</div>
+          <div class="sl">Ideas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="at">
+      <div class="slbl rv">About Me</div>
+      <h2 class="stitle rv d1">I build products,<br>not just <em>code</em></h2>
+      <div class="rv d2">
+        <p>I'm <strong> Samuvel</strong> — a developer who uses modern AI tools to build real, 
+          working web applications from idea to live deployment.</p>
+        <p>I have already built and launched products like frontend application and a dynamic Fullstack web platform,. I focus on creating useful digital products that people can actually use.</p>
+        <p>My workflow combines AI tools, modern web technologies, and product thinking 
+          to move quickly from concept to a deployed website. I use AI as a powerful tool, 
+          but I always understand the structure, logic, and purpose behind what I build.</p>
+        <p>I believe great products are created by people with strong ideas and creativity. 
+          Technologies and tools will keep changing, but the ability to think, build, and solve 
+          problems will always matter.</p>
+      </div>
+      <div class="chips rv d3">
+        <span class="chip">⚡ AI-Assisted Dev</span>
+        <span class="chip">🚀 Ship Fast</span>
+        <span class="chip">💡 Product Thinker</span>
+        <span class="chip">🌐 Full Stack Sites</span>
+        <span class="chip">🔗 Free Platform Deployer</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="dvd"></div>
+
+<!-- ════════════════════════════ SKILLS ════════════════════════════ -->
+<section id="skills" class="sec">
+  <div class="slbl rv">Toolkit</div>
+  <h2 class="stitle rv d1">Technologies <em>I use</em></h2>
+  <p class="sdesc rv d2">
+    The stack behind my projects — learned through hands-on building and AI-assisted experimentation.
+  </p>
+
+  <div class="sk-grid">
+    <div class="sk-card rv d1 tilt-card">
+      <div class="sk-ico">🖥️</div>
+      <div class="sk-ttl">Frontend</div>
+      <div class="sk-tags">
+        <span class="sk-t">React</span>
+        <span class="sk-t">Next.js</span>
+        <span class="sk-t">HTML5</span>
+        <span class="sk-t">CSS3</span>
+        <span class="sk-t">JavaScript</span>
+        <span class="sk-t">TypeScript</span>
+        <span class="sk-t">Tailwind CSS</span>
+        <span class="sk-t">Framer Motion</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" style="--progress: 95%"></div>
+      </div>
+    </div>
+    <div class="sk-card rv d2 tilt-card">
+      <div class="sk-ico">⚙️</div>
+      <div class="sk-ttl">Backend</div>
+      <div class="sk-tags">
+        <span class="sk-t">Node.js</span>
+        <span class="sk-t">Express.js</span>
+        <span class="sk-t">REST APIs</span>
+        <span class="sk-t">MongoDB</span>
+        <span class="sk-t">PostgreSQL</span>
+        <span class="sk-t">Firebase</span>
+        <span class="sk-t">Supabase</span>
+        <span class="sk-t">WebSockets</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" style="--progress: 85%"></div>
+      </div>
+    </div>
+    <div class="sk-card rv d3 tilt-card">
+      <div class="sk-ico">🛠️</div>
+      <div class="sk-ttl">Tools &amp; AI</div>
+      <div class="sk-tags">
+        <span class="sk-t">Claude AI</span>
+        <span class="sk-t">ChatGPT</span>
+        <span class="sk-t">v0.dev</span>
+        <span class="sk-t">Cursor</span>
+        <span class="sk-t">Git &amp; GitHub</span>
+        <span class="sk-t">Vercel</span>
+        <span class="sk-t">VS Code</span>
+        <span class="sk-t">Figma</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" style="--progress: 90%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dvd"></div>
+
+<!-- ════════════════════════════ PROJECTS ════════════════════════════ -->
+<section id="projects" class="sec sec-alt">
+  <div class="slbl rv">Work</div>
+  <h2 class="stitle rv d1">Live <em>Projects</em></h2>
+  <p class="sdesc rv d2">Real products, live on the internet, built and deployed entirely by me.</p>
+
+  <div class="pj-grid">
+
+    <div class="pj rv d1 tilt-card">
+      <div class="pj-top">
+        <div class="pj-num">PROJECT 01</div>
+        <div class="pj-acts">
+          <a href="https://typeflow-rouge.vercel.app" target="_blank" rel="noopener" class="pj-btn" title="Live Demo">↗</a>
+          <a href="https://github.com/samuvel784" target="_blank" rel="noopener" class="pj-btn" title="GitHub">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 5.8c1.02.005 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="pj-body">
+        <div class="pj-name">TypeFlow</div>
+        <p class="pj-desc">
+          A clean, distraction-free typing practice platform. Improve your WPM and accuracy
+          with real-time tracking, 1,000+ curated challenges, multiple difficulty levels,
+          time-based tests, no-backspace mode, and custom sessions —
+          zero accounts, zero friction. Your data never leaves your browser.
+        </p>
+        <div class="pj-stack">
+          <span class="p-tag">Next.js</span>
+          <span class="p-tag">TypeScript</span>
+          <span class="p-tag">React</span>
+          <span class="p-tag">Tailwind CSS</span>
+          <span class="p-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="pj-foot">
+        <div class="live">Live Production</div>
+        <a href="https://typeflow-rouge.vercel.app" target="_blank" rel="noopener" class="pj-link">Visit Site →</a>
+      </div>
+      <div class="pj-glow"></div>
+    </div>
+
+    <div class="pj rv d2 tilt-card">
+      <div class="pj-top">
+        <div class="pj-num">PROJECT 02</div>
+        <div class="pj-acts">
+          <a href="https://special-wishes-kohl.vercel.app" target="_blank" rel="noopener" class="pj-btn" title="Live Demo">↗</a>
+          <a href="https://github.com/samuvel784" target="_blank" rel="noopener" class="pj-btn" title="GitHub">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 5.8c1.02.005 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="pj-body">
+        <div class="pj-name">Special Wishes</div>
+        <p class="pj-desc">
+          A modern, interactive greeting card platform for creating beautiful personalized digital cards with immersive animations,
+          photo slideshows, background music, and multiple messages. Features 3D animated envelope with particle effects,
+          Ken Burns slideshows, up to 5 letter boxes, password protection, auto-expiry, and 12 occasion templates.
+          Recipients access greetings via unique shareable links.
+        </p>
+        <div class="pj-stack">
+          <span class="p-tag">React 18</span>
+          <span class="p-tag">TypeScript</span>
+          <span class="p-tag">Vite</span>
+          <span class="p-tag">Tailwind CSS</span>
+          <span class="p-tag">Framer Motion</span>
+          <span class="p-tag">Radix UI</span>
+          <span class="p-tag">Supabase</span>
+          <span class="p-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="pj-foot">
+        <div class="live">Live Production</div>
+        <a href="https://special-wishes-kohl.vercel.app" target="_blank" rel="noopener" class="pj-link">Visit Site →</a>
+      </div>
+      <div class="pj-glow"></div>
+    </div>
+
+    <div class="pj rv d3 tilt-card">
+      <div class="pj-top">
+        <div class="pj-num">PROJECT 03</div>
+        <div class="pj-acts">
+          <a href="https://avey-ai.vercel.app" target="_blank" rel="noopener" class="pj-btn" title="Live Demo">↗</a>
+          <a href="https://github.com/samuvel784" target="_blank" rel="noopener" class="pj-btn" title="GitHub">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 5.8c1.02.005 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="pj-body">
+        <div class="pj-name">Avey AI</div>
+        <p class="pj-desc">
+          Avey AI is Samuvel's dedicated virtual assistant, designed to help users explore his projects, 
+          skills, and professional work efficiently. It provides structured information about his platforms, 
+          shares relevant links, and answers queries related to his development approach and technical expertise.
+        </p>
+        <div class="pj-stack">
+          <span class="p-tag">React</span>
+          <span class="p-tag">Next.js</span>
+          <span class="p-tag">Gemini API</span>
+          <span class="p-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="pj-foot">
+        <div class="live">Live Production</div>
+        <a href="https://avey-ai.vercel.app" target="_blank" rel="noopener" class="pj-link">Visit Site →</a>
+      </div>
+      <div class="pj-glow"></div>
+    </div>
+
+    <div class="pj rv d4 tilt-card">
+      <div class="pj-top">
+        <div class="pj-num">PROJECT 04</div>
+        <div class="pj-acts">
+          <a href="https://memories-stay-forever.vercel.app" target="_blank" rel="noopener" class="pj-btn" title="Live Demo">↗</a>
+          <a href="https://github.com/samuvel784/Friendship" target="_blank" rel="noopener" class="pj-btn" title="GitHub">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 5.8c1.02.005 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="pj-body">
+        <div class="pj-name">Memories Stay Forever</div>
+        <p class="pj-desc">
+          A premium digital yearbook for the 2023–2026 batch — preserving friendships and cherishing memories. 
+          Features VANTA.BIRDS animated 3D hero, student carousel, masonry media galleries, and individual 
+          student profile pages with bio, quotes, and cherished moments. An emotional, friendship-focused design.
+        </p>
+        <div class="pj-stack">
+          <span class="p-tag">React 18</span>
+          <span class="p-tag">React Router 6</span>
+          <span class="p-tag">Vite</span>
+          <span class="p-tag">Framer Motion</span>
+          <span class="p-tag">VANTA.js</span>
+          <span class="p-tag">Three.js</span>
+          <span class="p-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="pj-foot">
+        <div class="live">Live Production</div>
+        <a href="https://memories-stay-forever.vercel.app" target="_blank" rel="noopener" class="pj-link">Visit Site →</a>
+      </div>
+      <div class="pj-glow"></div>
+    </div>
+
+    <div class="pj rv d5 tilt-card">
+      <div class="pj-top">
+        <div class="pj-num">PROJECT 05</div>
+        <div class="pj-acts">
+          <a href="https://universal-chat-area.vercel.app" target="_blank" rel="noopener" class="pj-btn" title="Live Demo">↗</a>
+          <a href="https://github.com/samuvel784/Universal-Chat" target="_blank" rel="noopener" class="pj-btn" title="GitHub">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 5.8c1.02.005 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="pj-body">
+        <div class="pj-name">Universal Chat</div>
+        <p class="pj-desc">
+          A privacy-focused realtime community chat platform powered by Supabase Realtime.
+          Sign in with Google and connect with people worldwide. Features real-time messaging
+          with sub-100ms delivery, media sharing (images, GIFs, videos, voice messages),
+          message reactions, emoji picker, profanity filtering, light/dark modes with animated
+          particle effects, and a virtualized message list for smooth performance at scale.
+        </p>
+        <div class="pj-stack">
+          <span class="p-tag">React 19</span>
+          <span class="p-tag">TypeScript</span>
+          <span class="p-tag">Tailwind CSS</span>
+          <span class="p-tag">Framer Motion</span>
+          <span class="p-tag">Supabase</span>
+          <span class="p-tag">Zustand</span>
+          <span class="p-tag">Vite</span>
+          <span class="p-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="pj-foot">
+        <div class="live">Live Production</div>
+        <a href="https://universal-chat-area.vercel.app" target="_blank" rel="noopener" class="pj-link">Visit Site →</a>
+      </div>
+      <div class="pj-glow"></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="dvd"></div>
+
+<!-- ════════════════════════════ EXPERIENCE TIMELINE ════════════════════════════ -->
+<section id="experience" class="sec">
+  <div class="slbl rv">Journey</div>
+  <h2 class="stitle rv d1">My <em>Evolution</em></h2>
+  <p class="sdesc rv d2">From learning to code to shipping production apps — here's my journey.</p>
+
+  <div class="timeline">
+    <div class="timeline-item rv d1">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content tilt-card">
+        <div class="timeline-date">2025</div>
+        <h3>Started Building</h3>
+        <p>Discovered the power of AI-assisted development and started creating real projects.</p>
+      </div>
+    </div>
+    <div class="timeline-item rv d2">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content tilt-card">
+        <div class="timeline-date">2026</div>
+        <h3>First Launch</h3>
+        <p>Shipped TypeFlow — a typing practice platform with 1,000+ active users.</p>
+      </div>
+    </div>
+    <div class="timeline-item rv d3">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content tilt-card">
+        <div class="timeline-date">--Now--</div>
+        <h3>AI-Developer</h3>
+        <p>Built a portfolio of products using cutting-edge AI tools and modern frameworks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dvd"></div>
+
+<!-- ════════════════════════════ FEATURES ════════════════════════════ -->
+<section id="features" class="sec sec-alt">
+  <div class="slbl rv">Capabilities</div>
+  <h2 class="stitle rv d1">What I <em>bring</em></h2>
+  <p class="sdesc rv d2">What sets my approach apart — beyond building something that just works.</p>
+
+  <div class="bento">
+    <div class="bc bc-wide rv d1 tilt-card">
+      <span class="bc-ico">🤖</span>
+      <h3>AI-First Development</h3>
+      <p>I use the best AI coding tools — Claude, ChatGPT, v0.dev, Cursor — to ship complete,
+      production-quality web apps. Faster than traditional teams. Real software, not demos.</p>
+      <div class="bc-big">AI × Build</div>
+      <div class="bc-glow"></div>
+    </div>
+    <div class="bc rv d2 tilt-card">
+      <span class="bc-ico">🚀</span>
+      <h3>Ship to Production</h3>
+      <p>Every project I build is deployed live on free platforms Like Vercel, GitHub, Netlify — and ready for real users from day one.</p>
+      <div class="bc-glow"></div>
+    </div>
+    <div class="bc rv d1 tilt-card">
+      <span class="bc-ico">📐</span>
+      <h3>Product Thinking</h3>
+      <p>I design for the user first. Clean UI, clear purpose, friction-free experience —
+      these aren't afterthoughts, they're the foundation.</p>
+      <div class="bc-glow"></div>
+    </div>
+    <div class="bc rv d2 tilt-card">
+      <span class="bc-ico">⚡</span>
+      <h3>Performance Focused</h3>
+      <p>Fast load times, optimized assets, and clean code structure.
+      Every site I ship is built for speed and reliability.</p>
+      <div class="bc-glow"></div>
+    </div>
+    <div class="bc rv d3 tilt-card">
+      <span class="bc-ico">📱</span>
+      <h3>Fully Responsive</h3>
+      <p>Mobile-first, tablet-ready, desktop-polished. Every layout works beautifully
+      across all screen sizes and devices.</p>
+      <div class="bc-glow"></div>
+    </div>
+    <div class="bc rv d1 tilt-card">
+      <span class="bc-ico">🔄</span>
+      <h3>Continuous Iteration</h3>
+      <p>Launch, observe, improve. Every deployed site is a living product —
+      always evolving based on real usage and feedback.</p>
+      <div class="bc-glow"></div>
+    </div>
+  </div>
+</section>
+
+<div class="dvd"></div>
+
+<!-- ════════════════════════════ TESTIMONIALS ════════════════════════════ -->
+<section id="testimonials" class="sec">
+  <div class="slbl rv">Feedback</div>
+  <h2 class="stitle rv d1">What People <em>Say</em></h2>
+  <p class="sdesc rv d2">Honest feedback from people I've collaborated with.</p>
+
+  <div class="testimonials-grid">
+    <div class="testimonial rv d1 tilt-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Samuvel's AI-first approach is incredible. He shipped a fully functional app in record time while maintaining excellent code quality.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">A</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">Alex Chen</div>
+          <div class="testimonial-role">Startup Founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial rv d2 tilt-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Working with Samuvel was a great experience. His understanding of modern web technologies combined with AI tools is impressive.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">S</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">Sarah Miller</div>
+          <div class="testimonial-role">Product Designer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial rv d3 tilt-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">The attention to detail and user experience in his projects is outstanding. TypeFlow became my go-to typing practice tool.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">M</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">Mike Johnson</div>
+          <div class="testimonial-role">Developer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dvd"></div>
+
+<!-- ════════════════════════════ CONTACT ════════════════════════════ -->
+<section id="contact" class="sec sec-alt">
+  <div class="cg">
+
+    <div>
+      <div class="ap rv">Available for new projects</div>
+      <div class="slbl rv d1">Contact</div>
+      <h2 class="stitle rv d2">Let's build<br>something <em>together</em></h2>
+      <p class="sdesc rv d3" style="margin-bottom:0;">
+        Have a product idea? Want to collaborate? Or just want to say hi?
+        I'd love to hear from you. Reach out through any channel below.
+      </p>
+    </div>
+
+    <div class="cl-wrap rv d2">
+
+      <a href="mailto:samuvel072@gmail.com?subject=✨%20Message%20from%20Portfolio" class="cl magnetic">
+        <div class="cl-ico">✉</div>
+        <div class="cl-info">
+          <div class="cl-name">Email</div>
+          <div class="cl-handle">Mail Me Here</div>
+        </div>
+        <span class="cl-arr">→</span>
+      </a>
+
+      <a href="https://github.com/samuvel784" target="_blank" rel="noopener" class="cl magnetic">
+        <div class="cl-ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0 1 12 5.8c1.02.005 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </div>
+        <div class="cl-info">
+          <div class="cl-name">GitHub</div>
+          <div class="cl-handle">github Repository</div>
+        </div>
+        <span class="cl-arr">→</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/samuvel-k-075aa4376" target="_blank" rel="noopener" class="cl magnetic">
+        <div class="cl-ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43c-1.14 0-2.06-.93-2.06-2.07 0-1.14.92-2.06 2.06-2.06 1.14 0 2.06.92 2.06 2.06 0 1.14-.92 2.07-2.06 2.07zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.22 0z"/>
+          </svg>
+        </div>
+        <div class="cl-info">
+          <div class="cl-name">LinkedIn</div>
+          <div class="cl-handle">LinkedIn Profile</div>
+        </div>
+        <span class="cl-arr">→</span>
+      </a>
+
+      <a href="https://www.instagram.com/carrot___07?igsh=bG13c3VsZzhubzQz" target="_blank" rel="noopener" class="cl magnetic">
+        <div class="cl-ico">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <div class="cl-info">
+          <div class="cl-name">Instagram</div>
+          <div class="cl-handle">Dm for any Queries</div>
+        </div>
+        <span class="cl-arr">→</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+<footer>
+  <div class="fl">Samuvel</div>
+  <div class="fc">© 2026 Samuvel. All rights reserved.</div>
+  <div class="ft">Built with AI & passion</div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════════════════════ -->
+<script src="main.js"></script>
+</body>
+</html>
