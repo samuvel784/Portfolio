@@ -1,513 +1,543 @@
-/* ─────────────────────────────────────────
-   PAGE LOADER
-───────────────────────────────────────── */
-(function() {
-  const loader = document.getElementById('loader');
-  const progress = document.getElementById('loaderProgress');
-  let p = 0;
-  
-  const dotsEl = document.querySelector('.dots');
-  let dotsCount = 0;
-  setInterval(() => {
-    dotsCount = (dotsCount + 1) % 4;
-    if (dotsEl) dotsEl.textContent = '.'.repeat(dotsCount);
-  }, 400);
+/* ═══════════════════════════════════════════════════════════
+   SAMUVEL — AURORA GLASS · interactions
+   Vanilla JS, no dependencies. Every effect degrades safely.
+═══════════════════════════════════════════════════════════ */
 
-  const interval = setInterval(() => {
-    p += 2 + Math.random() * 3;
-    if (p >= 100) {
-      p = 100;
-      progress.style.width = '100%';
-      clearInterval(interval);
-      setTimeout(() => {
-        loader.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-        initAnimations();
-      }, 400);
-    } else {
-      progress.style.width = p + '%';
-    }
-  }, 100);
-})();
-
-/* ─────────────────────────────────────────
-   FIREFLIES — Canvas Background
-───────────────────────────────────────── */
 (function () {
-  const canvas = document.getElementById('bgc');
-  const ctx    = canvas.getContext('2d');
-  canvas.style.display = 'block';
+  'use strict';
 
-  let W, H;
-  let isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  function acRGB()  { return isDark ? [123, 108, 255] : [70, 45, 200]; }
-  function ac2RGB() { return isDark ? [167, 139, 250] : [110, 80, 230]; }
+  /* ─────────── INTRO CURTAIN ─────────── */
+  (function intro() {
+    const curtain = $('#intro');
+    const bar = $('#introBar');
+    const pct = $('#introPct');
+    if (!curtain) return;
 
-  const COUNT = 40;
-  const flies = [];
-
-  function mkFly() {
-    const c = Math.random() < 0.65 ? acRGB() : ac2RGB();
-    return {
-      x:   Math.random() * W,
-      y:   Math.random() * H,
-      vx:  (Math.random() - 0.5) * 0.4,
-      vy:  (Math.random() - 0.5) * 0.4,
-      r:   1.8 + Math.random() * 3.0,
-      phase:  Math.random() * Math.PI * 2,
-      pspd:   0.45 + Math.random() * 1.1,
-      baseOp: isDark ? 0.35 + Math.random() * 0.45 : 0.55 + Math.random() * 0.35,
-      col: c
-    };
-  }
-
-  function init() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    flies.length = 0;
-    for (let i = 0; i < COUNT; i++) flies.push(mkFly());
-    ctx.fillStyle = isDark ? '#060608' : '#f7f7fc';
-    ctx.fillRect(0, 0, W, H);
-  }
-
-  let t = 0;
-  function draw() {
-    t += 0.03;
-
-    ctx.fillStyle = isDark ? 'rgba(6,6,8,0.14)' : 'rgba(247,247,252,0.16)';
-    ctx.fillRect(0, 0, W, H);
-
-    for (let i = 0; i < COUNT; i++) {
-      const f = flies[i];
-
-      f.x += f.vx + Math.sin(t * 0.4 + f.phase) * 0.12;
-      f.y += f.vy + Math.cos(t * 0.3 + f.phase) * 0.10;
-
-      f.vx += (Math.random() - 0.5) * 0.025;
-      f.vy += (Math.random() - 0.5) * 0.025;
-      f.vx = Math.max(-0.55, Math.min(0.55, f.vx));
-      f.vy = Math.max(-0.55, Math.min(0.55, f.vy));
-
-      if (f.x < -20) f.x = W + 20;
-      if (f.x > W + 20) f.x = -20;
-      if (f.y < -20) f.y = H + 20;
-      if (f.y > H + 20) f.y = -20;
-
-      const op = Math.max(0.05,
-        f.baseOp + Math.sin(f.phase + t * f.pspd) * f.baseOp * 0.7
-      );
-
-      const c = (i % 3 === 0) ? ac2RGB() : acRGB();
-      f.col = c;
-
-      const haloR = f.r * (isDark ? 9 : 7);
-      const grad  = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, haloR);
-      grad.addColorStop(0,   `rgba(${c[0]},${c[1]},${c[2]},${(op * (isDark ? 0.28 : 0.35)).toFixed(3)})`);
-      grad.addColorStop(0.4, `rgba(${c[0]},${c[1]},${c[2]},${(op * (isDark ? 0.10 : 0.14)).toFixed(3)})`);
-      grad.addColorStop(1,   `rgba(${c[0]},${c[1]},${c[2]},0)`);
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, haloR, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${Math.min(0.95, op).toFixed(3)})`;
-      ctx.fill();
+    if (reduced) {
+      curtain.remove();
+      document.body.classList.add('is-ready');
+      return;
     }
-  }
 
-  init();
-  let animId;
-  function loop() { draw(); animId = requestAnimationFrame(loop); }
-  animId = requestAnimationFrame(loop);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(animId); }
-    else { animId = requestAnimationFrame(loop); }
-  });
+    const start = performance.now();
+    const duration = 780;
 
-  window.addEventListener('resize', init, { passive: true });
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      if (bar) bar.style.width = (eased * 100) + '%';
+      if (pct) pct.textContent = Math.round(eased * 100) + '%';
 
-  window._bgTheme = dark => {
-    isDark = dark;
-    ctx.fillStyle = dark ? '#060608' : '#f7f7fc';
-    ctx.fillRect(0, 0, W, H);
-  };
-})();
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => {
+          curtain.classList.add('done');
+          document.body.classList.add('is-ready');
+          document.dispatchEvent(new CustomEvent('intro:done'));
+          setTimeout(() => curtain.remove(), 1000);
+        }, 160);
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
 
-/* ─────────────────────────────────────────
-   CUSTOM CURSOR (Dot + Single Ring)
-───────────────────────────────────────── */
-(function () {
-  const dot  = document.getElementById('cDot');
-  const ring = document.getElementById('cRing');
-  
-  if (!dot) return;
+  /* ─────────── THEME ─────────── */
+  (function theme() {
+    const btn = $('#themeBtn');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!btn) return;
 
-  let mx = 0, my = 0;
-  let dotX = 0, dotY = 0;
-  let ringX = 0, ringY = 0;
-  
-  document.addEventListener('mousemove', e => { 
-    mx = e.clientX; 
-    my = e.clientY; 
-  });
+    function apply(mode) {
+      root.setAttribute('data-theme', mode);
+      btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#07070b' : '#f6f5fb');
+      try { localStorage.setItem('theme', mode); } catch (e) {}
+    }
 
-  (function raf() {
-    requestAnimationFrame(raf);
-    
-    // Dot - fastest
-    dotX += (mx - dotX) * 0.5;
-    dotY += (my - dotY) * 0.5;
-    
-    // Ring - follows with delay
-    ringX += (mx - ringX) * 0.3;
-    ringY += (my - ringY) * 0.3;
-    
-    dot.style.left = dotX + 'px';
-    dot.style.top  = dotY + 'px';
-    
-    if (ring) {
-      ring.style.left = ringX + 'px';
-      ring.style.top  = ringY + 'px';
+    apply(root.getAttribute('data-theme') || 'dark');
+
+    btn.addEventListener('click', () => {
+      apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) apply(e.matches ? 'light' : 'dark');
+    });
+  })();
+
+  /* ─────────── NAV / SCROLL ─────────── */
+  (function navigation() {
+    const nav = $('#nav');
+    const progress = $('#scrollProgress');
+    const topBtn = $('#backToTop');
+    const links = $$('.nav-links a');
+    const pill = $('#navPill');
+    const navLinks = $('.nav-links');
+    const sections = $$('main section[id]');
+
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function movePill(link) {
+      if (!pill || !navLinks || !link || !link.offsetWidth) {
+        if (pill) pill.style.opacity = '0';
+        return;
+      }
+      pill.style.left = link.offsetLeft + 'px';
+      pill.style.width = link.offsetWidth + 'px';
+      pill.style.opacity = '1';
+    }
+
+    function setActive(id) {
+      let matched = null;
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-active', on);
+        if (on) matched = a;
+      });
+      movePill(matched);
+    }
+
+    function updateActive() {
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current = null;
+      sections.forEach(s => {
+        if (s.offsetTop <= marker) current = s.id;
+      });
+      if (current) setActive(current);
+    }
+
+    function onScroll() {
+      const y = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+
+      if (progress) progress.style.width = (docH > 0 ? (y / docH) * 100 : 0) + '%';
+
+      nav?.classList.toggle('is-scrolled', y > 12);
+
+      if (y > 160 && y > lastY && !$('#drawer')?.classList.contains('is-open')) {
+        nav?.classList.add('is-hidden');
+      } else {
+        nav?.classList.remove('is-hidden');
+      }
+
+      topBtn?.classList.toggle('is-visible', y > 700);
+      updateActive();
+      lastY = y;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive: true });
+
+    onScroll();
+
+    /* keep the pill aligned on resize */
+    window.addEventListener('resize', () => {
+      const active = $('.nav-links a.is-active');
+      if (active) movePill(active);
+      updateActive();
+    }, { passive: true });
+
+    topBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  })();
+
+  /* ─────────── DRAWER ─────────── */
+  (function drawer() {
+    const btn = $('#menuBtn');
+    const panel = $('#drawer');
+    if (!btn || !panel) return;
+
+    function setOpen(open) {
+      panel.classList.toggle('is-open', open);
+      btn.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    btn.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+    $$('.drawer a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) setOpen(false);
+    }, { passive: true });
+  })();
+
+  /* ─────────── REVEAL ON SCROLL ─────────── */
+  (function reveal() {
+    const els = $$('.rv');
+    if (!els.length) return;
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('is-in'));
+      return;
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    els.forEach(el => obs.observe(el));
+  })();
+
+  /* ─────────── COUNT UPS ─────────── */
+  (function counters() {
+    const nums = $$('.count');
+    if (!nums.length) return;
+
+    function run(el) {
+      const target = parseInt(el.dataset.target, 10) || 0;
+      if (reduced) { el.textContent = target; return; }
+      const start = performance.now();
+      const dur = 1400;
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    if (!('IntersectionObserver' in window)) { nums.forEach(run); return; }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(n => obs.observe(n));
+  })();
+
+  /* ─────────── TYPEWRITER ─────────── */
+  (function typewriter() {
+    const el = $('#typewriter');
+    if (!el) return;
+
+    const phrases = [
+      'Designing and shipping real web products.',
+      'From idea to live deployment.',
+      'AI-assisted. Human-understood.',
+      'Five products live and counting.'
+    ];
+
+    if (reduced) { el.textContent = phrases[0]; return; }
+
+    let p = 0, i = 0, deleting = false;
+
+    function tick() {
+      const phrase = phrases[p];
+      el.textContent = deleting ? phrase.slice(0, i--) : phrase.slice(0, i++);
+
+      let delay = deleting ? 28 : 52;
+
+      if (!deleting && i > phrase.length) {
+        deleting = true;
+        delay = 2200;
+      } else if (deleting && i < 0) {
+        deleting = false;
+        p = (p + 1) % phrases.length;
+        i = 0;
+        delay = 380;
+      }
+      setTimeout(tick, delay);
+    }
+
+    setTimeout(tick, 1900);
+  })();
+
+  /* ─────────── HERO SPOTLIGHT + FLOAT PARALLAX ─────────── */
+  (function heroMotion() {
+    if (reduced || !finePointer) return;
+
+    const hero = $('#home');
+    const spot = $('#heroSpot');
+    const cards = $$('.float-card .browser');
+    if (!hero) return;
+
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+    function loop() {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+
+      cards.forEach((card, idx) => {
+        const depth = (idx + 1) * 4;
+        card.style.transform = `translate3d(${(-cx * depth).toFixed(2)}px, ${(-cy * depth).toFixed(2)}px, 0)`;
+      });
+
+      if (Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = null;
+      }
+    }
+
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;
+      ty = (e.clientY - r.top) / r.height - 0.5;
+      if (spot) {
+        spot.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        spot.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      }
+      kick();
+    }, { passive: true });
+
+    hero.addEventListener('mouseleave', () => { tx = 0; ty = 0; kick(); }, { passive: true });
+  })();
+
+  /* ─────────── SPECULAR GLOW + MAGNETIC ─────────── */
+  (function pointerEffects() {
+    if (reduced || !finePointer) return;
+
+    $$('.glow-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+
+    $$('.magnetic').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.18;
+        const dy = (e.clientY - r.top - r.height / 2) * 0.24;
+        el.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+      }, { passive: true });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  })();
+
+  /* ─────────── FOOTER WORDMARK GLOW (slow in / slow out) ─────────── */
+  (function footerGlow() {
+    const word = $('.footer-word');
+    if (!word) return;
+
+    let timer = null;
+
+    function on() {
+      clearTimeout(timer);
+      word.classList.add('is-glow');
+    }
+    function off() {
+      clearTimeout(timer);
+      word.classList.remove('is-glow');
+    }
+
+    word.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') on();
+    });
+    word.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') off();
+    });
+
+    /* touch / pen: colour blooms for a moment, then fades out slowly */
+    word.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      on();
+      timer = setTimeout(off, 1600);
+    });
+
+    /* keyboard users get the same treatment */
+    word.addEventListener('focus', on);
+    word.addEventListener('blur', off);
+
+    /* on touch devices the wordmark is a link, so also bloom it
+       when the footer scrolls into view — then fade as it leaves */
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { e.isIntersecting ? on() : off(); });
+      }, { threshold: 0.55 });
+      obs.observe(word);
     }
   })();
 
-  const interactives = 'a, button, .tog, .sk-card, .pj, .bc, .cl, .chip, .sk-t, .btn, .stat, .testimonial, .timeline-content, .magnetic';
-  
-  if (ring) {
-    document.querySelectorAll(interactives).forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('big'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('big'));
-    });
-  }
-})();
+  /* ─────────── SKILL FILTERS ─────────── */
+  (function filters() {
+    const buttons = $$('.filter');
+    const wrap = $('.skills-wrap');
+    const groups = $$('.skill-group');
+    if (!buttons.length || !wrap) return;
 
-/* ─────────────────────────────────────────
-   THEME TOGGLE
-───────────────────────────────────────── */
-document.getElementById('tog').addEventListener('click', () => {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  document.getElementById('tok').textContent = isDark ? '🌙' : '☀️';
-  if (window._bgTheme) window._bgTheme(!isDark);
-});
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
 
-/* ─────────────────────────────────────────
-   HAMBURGER / DRAWER
-───────────────────────────────────────── */
-const ham = document.getElementById('ham');
-const drw = document.getElementById('drw');
-ham.addEventListener('click', () => {
-  const open = drw.classList.toggle('open');
-  ham.classList.toggle('open', open);
-  ham.setAttribute('aria-expanded', open);
-  ham.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-});
-function closeD() {
-  drw.classList.remove('open');
-  ham.classList.remove('open');
-  ham.setAttribute('aria-expanded', 'false');
-  ham.setAttribute('aria-label', 'Open menu');
-}
-document.addEventListener('click', e => {
-  if (!ham.contains(e.target) && !drw.contains(e.target)) {
-    drw.classList.remove('open');
-    ham.classList.remove('open');
-    ham.setAttribute('aria-expanded', 'false');
-    ham.setAttribute('aria-label', 'Open menu');
-  }
-});
+        if (filter === 'all') {
+          wrap.classList.remove('is-filtered');
+          groups.forEach(g => { g.classList.remove('is-hidden'); g.classList.remove('is-entering'); });
+          return;
+        }
 
-document.querySelectorAll('.drawer a').forEach(a => {
-  a.addEventListener('click', closeD);
-});
-
-/* ─────────────────────────────────────────
-   NAV HIDDEN ON SCROLL DOWN
-───────────────────────────────────────── */
-let lastScroll = 0;
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  const currentScroll = window.pageYOffset;
-  
-  if (currentScroll > lastScroll && currentScroll > 100) {
-    nav.classList.add('hidden');
-  } else {
-    nav.classList.remove('hidden');
-  }
-  
-  lastScroll = currentScroll;
-  
-  nav.classList.toggle('shadow', currentScroll > 16);
-}, { passive: true });
-
-/* ─────────────────────────────────────────
-   SCROLL REVEAL & INITIALIZATIONS
-───────────────────────────────────────── */
-function initAnimations() {
-  const revealObs = new IntersectionObserver(entries => {
-    entries.forEach(e => { 
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        revealObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.10, rootMargin: '0px 0px -50px 0px' });
-  document.querySelectorAll('.rv').forEach(el => revealObs.observe(el));
-
-  activeNavLink();
-  initCounters();
-  initSkillBars();
-  initTypewriter();
-  initParallax();
-  init3DTilt();
-  initScrollProgress();
-  initBackToTop();
-}
-
-/* ─────────────────────────────────────────
-   ACTIVE NAV LINK
-───────────────────────────────────────── */
-function activeNavLink() {
-  const navAs  = document.querySelectorAll('.n-links a');
-  const activeObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navAs.forEach(a => a.classList.remove('active'));
-        const active = document.querySelector(`.n-links a[href="#${e.target.id}"]`);
-        if (active) active.classList.add('active');
-      }
-    });
-  }, { threshold: 0.4 });
-  document.querySelectorAll('section[id]').forEach(s => activeObs.observe(s));
-}
-
-/* ─────────────────────────────────────────
-   ANIMATED COUNTERS
-───────────────────────────────────────── */
-function initCounters() {
-  const counters = document.querySelectorAll('.counter');
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target);
-        if (!target) return;
-        
-        let current = 0;
-        const increment = target / 50;
-        const suffix = el.textContent.includes('+') ? '+' : '';
-        
-        const update = () => {
-          current += increment;
-          if (current < target) {
-            el.textContent = Math.ceil(current) + suffix;
-            requestAnimationFrame(update);
-          } else {
-            el.textContent = target + suffix;
+        wrap.classList.add('is-filtered');
+        groups.forEach(g => {
+          const match = g.dataset.group === filter;
+          g.classList.toggle('is-hidden', !match);
+          if (match && !reduced) {
+            g.classList.remove('is-entering');
+            void g.offsetWidth;
+            g.classList.add('is-entering');
           }
-        };
-        update();
-        observer.unobserve(el);
+        });
+      });
+    });
+  })();
+
+  /* ─────────── TIMELINE PROGRESS ─────────── */
+  (function timeline() {
+    const tl = $('#timeline');
+    const fill = $('#timelineFill');
+    if (!tl || !fill || reduced) return;
+
+    function update() {
+      const r = tl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (vh * 0.6 - r.top) / r.height));
+      fill.style.transform = `scaleY(${p.toFixed(3)})`;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  })();
+
+  /* ─────────── COPY EMAIL + TOAST ─────────── */
+  (function copyEmail() {
+    const btn = $('#copyEmail');
+    const toast = $('#toast');
+    if (!btn) return;
+
+    let timer = null;
+
+    async function copy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        return ok;
       }
-    });
-  }, { threshold: 0.5 });
-  
-  counters.forEach(c => observer.observe(c));
-}
+    }
 
-/* ─────────────────────────────────────────
-   SKILL BARS
-───────────────────────────────────────── */
-function initSkillBars() {
-  const skillCards = document.querySelectorAll('.sk-card');
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
+    btn.addEventListener('click', async () => {
+      const ok = await copy(btn.dataset.email || 'samuvel072@gmail.com');
+      if (!ok) return;
+
+      btn.classList.add('is-copied');
+      const label = $('.copy-label', btn);
+      if (label) label.textContent = 'Copied';
+      toast?.classList.add('is-on');
+
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (label) label.textContent = 'Copy email';
+        toast?.classList.remove('is-on');
+      }, 2400);
+    });
+  })();
+
+  /* ─────────── LIVE DATE / CLOCK ─────────── */
+  (function clock() {
+    const nowDate = $('#nowDate');
+    const localTime = $('#localTime');
+    const cardTime = $('#cardTime');
+
+    function update() {
+      const now = new Date();
+
+      const date = new Intl.DateTimeFormat('en-US', {
+        month: 'short', day: '2-digit', year: 'numeric'
+      }).format(now);
+
+      let time = '';
+      try {
+        time = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(now);
+      } catch (e) {
+        time = now.toTimeString().slice(0, 5);
       }
-    });
-  }, { threshold: 0.3 });
-  
-  skillCards.forEach(card => observer.observe(card));
-}
 
-/* ─────────────────────────────────────────
-   TYPEWRITER EFFECT
-───────────────────────────────────────── */
-function initTypewriter() {
-  const phrases = [
-    'I build real, working products with the power of modern AI tools.',
-    'From typing platforms to digital greeting cards, I turn ideas into live websites.',
-    'Shipped 5+ production apps used by real people.',
-    'Agentic Software Engineer crafting beautiful web experiences.'
-  ];
-  
-  const typewriter = document.getElementById('typewriter');
-  if (!typewriter) return;
-  typewriter.classList.add('cursor-blink');
-  
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  
-  function type() {
-    const currentPhrase = phrases[phraseIndex];
-    
-    if (isDeleting) {
-      typewriter.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-    } else {
-      typewriter.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
+      if (nowDate) nowDate.textContent = date;
+      if (localTime) localTime.textContent = time;
+      if (cardTime) cardTime.textContent = time + ' IST';
     }
-    
-    let delay = isDeleting ? 30 : 50;
-    
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      delay = 2000;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      delay = 500;
-    }
-    
-    setTimeout(type, delay);
-  }
-  
-  setTimeout(type, 1500);
-}
 
-/* ─────────────────────────────────────────
-   MOUSE PARALLAX (Smoother)
-───────────────────────────────────────── */
-function initParallax() {
-  const hero = document.getElementById('hero');
-  const heroContent = document.getElementById('heroContent');
-  const shapes = document.querySelectorAll('.shape');
-  
-  if (!hero) return;
-  
-  let targetX = 0, targetY = 0;
-  let currentX = 0, currentY = 0;
-  
-  hero.addEventListener('mousemove', (e) => {
-    const { clientX, clientY } = e;
-    const { innerWidth, innerHeight } = window;
-    
-    targetX = (clientX / innerWidth - 0.5) * 20;
-    targetY = (clientY / innerHeight - 0.5) * 15;
-  }, { passive: true });
-  
-  hero.addEventListener('mouseleave', () => {
-    targetX = 0;
-    targetY = 0;
-  }, { passive: true });
-  
-  function animate() {
-    requestAnimationFrame(animate);
-    
-    currentX += (targetX - currentX) * 0.08;
-    currentY += (targetY - currentY) * 0.08;
-    
-    if (heroContent) {
-      heroContent.style.transform = `translate(${currentX}px, ${currentY}px)`;
-    }
-    
-    shapes.forEach((shape, i) => {
-      const factor = (i + 1) * 0.6;
-      shape.style.transform = `translate(${currentX * factor}px, ${currentY * factor}px)`;
+    update();
+    setInterval(update, 30000);
+  })();
+
+  /* ─────────── YEAR ─────────── */
+  (function year() {
+    const y = new Date().getFullYear();
+    ['year', 'year2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = y;
     });
-  }
-  
-  animate();
-}
+  })();
 
-/* ─────────────────────────────────────────
-   3D TILT EFFECT (Light)
-───────────────────────────────────────── */
-function init3DTilt() {
-  const cards = document.querySelectorAll('.tilt-card');
-  
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = (y - centerY) / 30;
-      const rotateY = (centerX - x) / 30;
-      
-      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  /* ─────────── MARQUEE LOOP ─────────── */
+  (function marquee() {
+    const track = $('#marqueeTrack');
+    if (!track || reduced) return;
+    track.innerHTML += track.innerHTML;
+  })();
+
+  /* ─────────── SMOOTH ANCHORS (respect nav) ─────────── */
+  (function anchors() {
+    $$('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+        history.replaceState(null, '', id);
+      });
     });
-    
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0)';
-    });
-  });
-}
+  })();
 
-/* ─────────────────────────────────────────
-   SCROLL PROGRESS BAR
-───────────────────────────────────────── */
-function initScrollProgress() {
-  const progressBar = document.getElementById('scrollProgress');
-  
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
-    
-    if (progressBar) {
-      progressBar.style.width = scrollPercent + '%';
-    }
-  }, { passive: true });
-}
-
-/* ─────────────────────────────────────────
-   MAGNETIC BUTTONS
-───────────────────────────────────────── */
-document.querySelectorAll('.magnetic').forEach(btn => {
-  btn.addEventListener('mousemove', e => {
-    const r  = btn.getBoundingClientRect();
-    const dx = (e.clientX - r.left - r.width  / 2) * 0.15;
-    const dy = (e.clientY - r.top  - r.height / 2) * 0.15;
-    btn.style.transform = `translate(${dx}px, ${dy}px)`;
-  });
-  btn.addEventListener('mouseleave', () => { 
-    btn.style.transform = ''; 
-  });
-});
-
-/* ─────────────────────────────────────────
-   BACK TO TOP BUTTON
-───────────────────────────────────────── */
-function initBackToTop() {
-  const btn = document.getElementById('backToTop');
-  if (!btn) return;
-  
-  window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 500) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
-  }, { passive: true });
-  
-  btn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-}
-
-
+})();
